@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Light theme */
+.light {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* Dark theme */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+/* System theme fallback */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smaller base font sizes */
+html {
+  font-size: 13px;
+}
+
+h1 { font-size: 1.75rem; font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+h4 { font-size: 1.1rem; font-weight: 600; }
+h5 { font-size: 1rem; font-weight: 600; }
+h6 { font-size: 0.9rem; font-weight: 600; }
+p, span, div, li { font-size: 0.875rem; }
+button { font-size: 0.875rem; }
+input, select, textarea { font-size: 0.875rem; }
+table { font-size: 0.875rem; }
+
+/* Dark mode styles for common elements */
+.dark .bg-white {
+  background-color: #1f2937 !important;
+}
+
+.dark .text-gray-900 {
+  color: #f9fafb !important;
+}
+
+.dark .text-gray-600 {
+  color: #d1d5db !important;
+}
+
+.dark .text-gray-500 {
+  color: #9ca3af !important;
+}
+
+.dark .border-gray-200 {
+  border-color: #374151 !important;
+}
+
+.dark .border-gray-300 {
+  border-color: #4b5563 !important;
+}
+
+.dark input, .dark select, .dark textarea {
+  background-color: #374151 !important;
+  border-color: #4b5563 !important;
+  color: #f9fafb !important;
+}
+
+.dark input:focus, .dark select:focus, .dark textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Compact UI helper: apply to a container to shrink fonts and paddings */
+.ui-compact {
+  font-size: 12px;
+}
+.ui-compact h1 { font-size: 18px; }
+.ui-compact h2 { font-size: 14px; }
+.ui-compact h3 { font-size: 12px; }
+
+/* Inputs, selects, textareas inside compact container */
+.ui-compact input,
+.ui-compact select,
+.ui-compact textarea,
+.ui-compact button,
+.ui-compact label,
+.ui-compact th,
+.ui-compact td,
+.ui-compact p,
+.ui-compact span {
+  font-size: 12px;
+}
+.ui-compact input,
+.ui-compact select,
+.ui-compact textarea {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.ui-compact .btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* Tighten table paddings */
+.ui-compact table th,
+.ui-compact table td {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* Sticky action bar helper inside compact container */
+.ui-compact .action-bar-sticky {
+  position: sticky;
+  bottom: 0;
+  background: var(--background);
+  z-index: 10;
+}
+
+/* Beautiful UI Enhancements */
+* {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Button enhancements */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Card enhancements */
+.card, [class*="rounded"] {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover, [class*="rounded"]:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Table enhancements */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+td, th {
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Input enhancements */
+input, select, textarea {
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  transform: scale(1.01);
+}
+
+/* Proposal add/edit: default readable text on light cards (fixes OS dark preference + light UI). */
+.proposal-form-panel input:not([type="checkbox"]):not([type="radio"]),
+.proposal-form-panel textarea,
+.proposal-form-panel select {
+  color: #0f172a;
+}
+.proposal-form-panel .proposal-product-title {
+  color: #0f172a;
+}
+.proposal-form-panel .proposal-customer-desc {
+  color: #334155;
+}
+.proposal-form-panel .proposal-meta-line {
+  color: #4b5563;
+}
+
+/* When app theme is .dark, override global .dark input !important */
+.dark .proposal-form-panel input:not([type="checkbox"]):not([type="radio"]),
+.dark .proposal-form-panel textarea,
+.dark .proposal-form-panel select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #d1d5db !important;
+}
+.dark .proposal-form-panel input.bg-gray-100,
+.dark .proposal-form-panel textarea.bg-gray-100,
+.dark .proposal-form-panel select.bg-gray-100 {
+  background-color: #f3f4f6 !important;
+  color: #0f172a !important;
+}
+.dark .proposal-form-panel .proposal-product-title {
+  color: #0f172a !important;
+}
+.dark .proposal-form-panel .proposal-customer-desc {
+  color: #334155 !important;
+}
+.dark .proposal-form-panel .proposal-meta-line {
+  color: #4b5563 !important;
+}
+
+/* Smooth transitions for all interactive elements */
+a, button, input, select, textarea {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
